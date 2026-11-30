@@ -343,7 +343,7 @@ function initGallery() {
   renderLightbox = () => {
     const t = T();
     const s = t.steps[currentLightboxIdx];
-    lbImg.src = "assets/images/" + currentLang + "/" + s.n + ".png";
+    lbImg.src = "assets/images/" + currentLang + "/" + s.n + ".webp";
     lbImg.alt = t.stepBadge(s.n) + ": " + s.title;
     lbCounter.textContent = t.lbCounter(s.n, t.steps.length, s.title);
     lbCaption.textContent = s.desc;
@@ -368,9 +368,12 @@ function initGallery() {
       const card = el("div", "", "shot-card");
       const thumb = el("div", "", "shot-thumb");
       const img = document.createElement("img");
-      img.src = "assets/images/" + currentLang + "/" + step.n + ".png";
+      img.src = "assets/images/" + currentLang + "/" + step.n + ".webp";
       img.alt = t.stepBadge(step.n) + ": " + step.title;
       img.loading = "lazy";
+      img.decoding = "async";
+      img.width = 599;
+      img.height = 1064;
 
       thumb.append(img, el("span", t.stepBadge(step.n), "shot-num"), el("span", t.zoomHint, "shot-zoom-hint"));
       thumb.onclick = () => openLightbox(idx);
