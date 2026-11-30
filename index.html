@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fluxo de Assinatura Claude Android (v1.0.03)</title>
+  <meta name="description" content="Tutorial passo a passo em português do Brasil, chinês e inglês para baixar e configurar o v2rayNG, converter proxy SOCKS5, assinar o Claude e configurar 2FA com 2fa.run.">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#topo">
+        <span class="brand-badge" id="brandBadge">BR</span>
+        <span data-i18n="brandTitle">Fluxo de Assinatura Claude Android (v1.0.03)</span>
+      </a>
+      <div class="topbar-right">
+        <nav class="nav-links" aria-label="Navegação rápida">
+          <a href="#etapa-1" data-i18n="navStep1">1. Baixar APK</a>
+          <a href="#conversor" data-i18n="navConverter">Conversor SOCKS5</a>
+          <a href="#guia-v2rayng" data-i18n="navGuide">Tutorial v2rayNG</a>
+          <a href="#etapa-2" data-i18n="navStep2">2. Claude</a>
+          <a href="#etapa-3" data-i18n="navStep3">3. 2FA (2fa.run)</a>
+          <a href="#etapa-4" data-i18n="navStep4">4. Autorização</a>
+        </nav>
+        <div class="lang-switcher" role="group" aria-label="Language switcher">
+          <button class="lang-btn active" type="button" data-lang="pt" title="Português (Brasil)">🇧🇷 PT</button>
+          <button class="lang-btn" type="button" data-lang="zh" title="简体中文">🇨🇳 中文</button>
+          <button class="lang-btn" type="button" data-lang="en" title="English">🇺🇸 EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero" id="topo">
+    <div class="hero-inner">
+      <div class="hero-pill" data-i18n="heroPill">🇧🇷 Guia Passo a Passo · Android (Português do Brasil)</div>
+      <h1 data-i18n="heroTitle">Configuração Completa: Proxy v2rayNG, Claude e 2FA</h1>
+      <p data-i18n-html="heroDesc">
+        Siga as 4 etapas abaixo diretamente no seu celular Android. Tudo o que você precisa —
+        os arquivos APK oficiais, o conversor SOCKS5 online, os 21 prints traduzidos e o acesso ao
+        <strong>2fa.run</strong> — está reunido nesta única página.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-green" href="#etapa-1" data-i18n="heroBtnApk">⬇ Baixar v2rayNG APK</a>
+        <a class="btn btn-ghost" href="#conversor" data-i18n="heroBtnConv">🔄 Abrir Conversor SOCKS5</a>
+        <a class="btn btn-ghost" href="#etapa-3" data-i18n="heroBtn2fa">🔐 Ir para 2FA / 2fa.run</a>
+      </div>
+
+      <div class="roadmap">
+        <a class="roadmap-item" href="#etapa-1">
+          <span class="roadmap-num" data-i18n="rm1Num">Etapa 1</span>
+          <span class="roadmap-title" data-i18n="rm1Title">Instalar e Configurar Proxy</span>
+          <span class="roadmap-desc" data-i18n="rm1Desc">Baixar APK, converter SOCKS5 e ativar v2rayNG</span>
+        </a>
+        <a class="roadmap-item" href="#etapa-2">
+          <span class="roadmap-num" data-i18n="rm2Num">Etapa 2</span>
+          <span class="roadmap-title" data-i18n="rm2Title">Claude App e Assinatura</span>
+          <span class="roadmap-desc" data-i18n="rm2Desc">Baixar app, login e escolher MAX ou Ultra (PIX/Cartão)</span>
+        </a>
+        <a class="roadmap-item" href="#etapa-3">
+          <span class="roadmap-num" data-i18n="rm3Num">Etapa 3</span>
+          <span class="roadmap-title" data-i18n="rm3Title">Ativar 2FA com 2fa.run</span>
+          <span class="roadmap-desc" data-i18n="rm3Desc">Copiar chave secreta, gerar código e verificar</span>
+        </a>
+        <a class="roadmap-item" href="#etapa-4">
+          <span class="roadmap-num" data-i18n="rm4Num">Etapa 4</span>
+          <span class="roadmap-title" data-i18n="rm4Title">Enviar Dados e Autorizar</span>
+          <span class="roadmap-desc" data-i18n="rm4Desc">Enviar e-mail, senha e chave 2FA para liberar o link</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <!-- ==================== ETAPA 1 ==================== -->
+    <section class="section-block" id="etapa-1">
+      <div class="section-header">
+        <span class="step-badge">1</span>
+        <div>
+          <h2 data-i18n="s1Title">Etapa 1: Baixar, Converter e Configurar o Proxy (v2rayNG)</h2>
+          <p data-i18n="s1Sub">Instale o aplicativo correto para o seu celular, converta seu proxy SOCKS5 e conecte a VPN.</p>
+        </div>
+      </div>
+
+      <!-- 1.1 Download APK -->
+      <div class="card card-accent">
+        <h3 data-i18n="s11Title">1.1 Baixar e Instalar o v2rayNG (APK)</h3>
+        <p class="muted" data-i18n-html="s11Desc">
+          Escolha abaixo a versão compatível com o seu aparelho Android. Se tiver dúvida, baixe primeiro a
+          <strong>Versão Padrão</strong>.
+        </p>
+
+        <div class="apk-grid">
+          <div class="apk-card recommended">
+            <div>
+              <span class="apk-tag" data-i18n="apkStdTag">Recomendado · Maioria dos celulares</span>
+              <h4 data-i18n="apkStdTitle">v2rayNG — Celular Padrão / Atual</h4>
+              <p class="apk-meta" data-i18n-html="apkStdMeta">
+                Indicado para a grande maioria dos smartphones Android mais recentes (arquitetura padrão 64 bits).
+                <br>Arquivo: <code>v2rayNG-padrao.apk</code> (~30,9 MB)
+              </p>
+            </div>
+            <a class="btn btn-primary" href="downloads/v2rayNG-padrao.apk" download="v2rayNG-padrao.apk" data-i18n="apkStdBtn">
+              ⬇ Baixar Versão Padrão (APK)
+            </a>
+          </div>
+
+          <div class="apk-card">
+            <div>
+              <span class="apk-tag legacy" data-i18n="apkOldTag">Compatibilidade Universal</span>
+              <h4 data-i18n="apkOldTitle">v2rayNG — Celular Mais Antigo</h4>
+              <p class="apk-meta" data-i18n-html="apkOldMeta">
+                Use esta versão caso o celular seja mais antigo ou exiba erro "App não instalado" na versão padrão.
+                <br>Arquivo: <code>v2rayNG-antigo.apk</code> (~87,5 MB)
+              </p>
+            </div>
+            <a class="btn" href="downloads/v2rayNG-antigo.apk" download="v2rayNG-antigo.apk" data-i18n="apkOldBtn">
+              ⬇ Baixar Versão Celular Antigo (APK)
+            </a>
+          </div>
+        </div>
+
+        <div class="callout warn" data-i18n-html="unknownSourcesCallout">
+          <strong>⚠️ Como permitir a instalação de aplicativos externos (Fontes Desconhecidas):</strong>
+          Ao tocar no arquivo <code>.apk</code> baixado, o Android pode pedir permissão de segurança:
+          <ol class="olist">
+            <li>Toque em <strong>Configurações</strong> no aviso exibido pelo celular (ou vá em <em>Configurações → Apps → Acesso especial → Instalar apps desconhecidos</em>).</li>
+            <li>Selecione o navegador usado para o download (ex.: <strong>Chrome</strong>) ou o aplicativo <strong>Meus Arquivos / Gerenciador de Arquivos</strong>.</li>
+            <li>Ative a chave <strong>Permitir desta fonte</strong>, volte e toque em <strong>Instalar</strong>.</li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- 1.2 Conversor SOCKS5 -->
+      <div class="card card-green" id="conversor" style="scroll-margin-top: 76px;">
+        <h3 data-i18n="s12Title">1.2 Conversor Online de Proxy SOCKS5 para v2rayNG</h3>
+        <p class="muted" data-i18n-html="s12Desc">
+          Transforme seus dados de proxy no link <code>socks://</code> e em QR Code prontos para importar no v2rayNG.
+          <strong>Privacidade garantida:</strong> toda a conversão roda 100% localmente no seu navegador.
+        </p>
+
+        <label for="proxySource" data-i18n="proxyLabel">Dados do Proxy (um por linha)</label>
+        <textarea
+          id="proxySource"
+          rows="4"
+          spellcheck="false"
+          autocomplete="off"
+          autocapitalize="none"
+          aria-describedby="proxyFormatHint"
+          data-i18n-placeholder="proxyPlaceholder"
+          placeholder="proxy.exemplo.com:5001:usuario01:senha123"
+        ></textarea>
+        <p id="proxyFormatHint" class="hint" data-i18n-html="proxyFormatHint">
+          Cole no formato <code>host:porta:usuario:senha</code> ou um link <code>socks://</code> já existente (um nó por linha).
+        </p>
+
+        <div class="actions">
+          <button class="btn btn-primary" id="btnGenerate" type="button" data-i18n="btnGenerate">Gerar Link e QR Code</button>
+          <button class="btn" id="pickQrImages" type="button" data-i18n="btnPickQr">Importar Imagem de QR Code</button>
+          <button class="btn" id="btnClearProxy" type="button" data-i18n="btnClear">Limpar</button>
+        </div>
+        <input type="file" id="qrImages" accept="image/png,image/jpeg,image/webp,image/bmp" multiple hidden>
+
+        <p class="hint" data-i18n-html="proxyPasteHint">
+          Dica: você também pode colar um print de QR Code com <strong>Ctrl+V</strong> (ou ⌘V no Mac), ou selecionar várias imagens de uma vez. Os nós reconhecidos serão adicionados e convertidos automaticamente.
+        </p>
+
+        <div id="imageReport" class="report-line" role="status"></div>
+        <ul id="imageErrors" class="error-list"></ul>
+        <div id="converterReport" class="report-line" role="status"></div>
+        <ul id="converterErrors" class="error-list"></ul>
+
+        <div id="converterResults" hidden style="margin-top: 20px;">
+          <h4 data-i18n="convReadyTitle">Pronto para importar no v2rayNG</h4>
+          <p class="hint" data-i18n-html="convReadyHint">
+            No v2rayNG, toque em <strong>"+"</strong> e escolha <strong>Import config from Clipboard</strong> (após clicar em "Copiar Link") ou <strong>Import config from QRcode</strong> para escanear o código abaixo.
+          </p>
+          <div id="converterCards"></div>
+        </div>
+      </div>
+
+      <!-- 1.3 Tutorial 21 prints -->
+      <div class="card" id="guia-v2rayng" style="scroll-margin-top: 76px;">
+        <h3 data-i18n="s13Title">1.3 Tutorial Visual do v2rayNG (21 Passos com Prints em Português)</h3>
+        <p class="muted" data-i18n="s13Sub">
+          Toque em qualquer imagem abaixo para ampliar em tela cheia e navegar pelos passos.
+        </p>
+
+        <div class="phase-block">
+          <div class="phase-title">
+            <span class="phase-pill" data-i18n="phaseAPill">Passos 1 a 8</span>
+            <span data-i18n="phaseATitle">Configurar Roteamento em Modo Global</span>
+          </div>
+          <div class="shots-grid" id="phaseA"></div>
+        </div>
+
+        <div class="phase-block">
+          <div class="phase-title">
+            <span class="phase-pill" data-i18n="phaseBPill">Passos 9 a 12</span>
+            <span data-i18n="phaseBTitle">Ajustar Configurações de Rede e VPN</span>
+          </div>
+          <div class="shots-grid" id="phaseB"></div>
+        </div>
+
+        <div class="phase-block">
+          <div class="phase-title">
+            <span class="phase-pill" data-i18n="phaseCPill">Passos 13 a 15</span>
+            <span data-i18n="phaseCTitle">Importar o Nó SOCKS5</span>
+          </div>
+          <div class="shots-grid" id="phaseC"></div>
+        </div>
+
+        <div class="phase-block">
+          <div class="phase-title">
+            <span class="phase-pill" data-i18n="phaseDPill">Passos 16 a 21</span>
+            <span data-i18n="phaseDTitle">Testar a Conexão e Ativar a VPN</span>
+          </div>
+          <div class="shots-grid" id="phaseD"></div>
+        </div>
+
+        <div class="callout tip" data-i18n-html="killSwitchCallout">
+          <strong>🛡️ Modo de Segurança — Bloquear Conexões sem VPN (Kill Switch):</strong>
+          Para impedir que o celular use sua internet local caso a VPN desconecte:
+          <ol class="olist">
+            <li>Abra as <strong>Configurações do Android → Rede e Internet → VPN</strong>.</li>
+            <li>Toque no ícone de <strong>engrenagem (⚙️)</strong> ao lado de <strong>v2rayNG</strong>.</li>
+            <li>Ative as opções <strong>"VPN sempre ativa"</strong> (Always-on VPN) e <strong>"Bloquear conexões sem VPN"</strong>.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ETAPA 2 ==================== -->
+    <section class="section-block" id="etapa-2">
+      <div class="section-header">
+        <span class="step-badge">2</span>
+        <div>
+          <h2 data-i18n="s2Title">Etapa 2: Baixar o Claude e Concluir a Assinatura</h2>
+          <p data-i18n="s2Sub">Com o v2rayNG conectado, acesse o Claude no navegador do celular e faça a assinatura.</p>
+        </div>
+      </div>
+
+      <div class="card card-accent">
+        <h3 data-i18n="s21Title">2.1 Acessar Claude.ai e Instalar o Aplicativo</h3>
+        <ol class="olist">
+          <li data-i18n-html="s21Step1">
+            Confirme que o ícone de chave (🔑) do <strong>v2rayNG</strong> está ativo no topo da tela do celular.
+          </li>
+          <li>
+            <span data-i18n-html="s21Step2">Abra o navegador do celular e acesse <strong>claude.ai</strong>:</span>
+            <div class="actions" style="margin-top: 8px; margin-bottom: 6px;">
+              <a class="btn btn-primary" href="https://claude.ai" target="_blank" rel="noopener noreferrer" data-i18n="btnOpenClaude">
+                🌐 Abrir Claude.ai
+              </a>
+            </div>
+          </li>
+          <li data-i18n-html="s21Step3">
+            Verifique se o botão de baixar o aplicativo redireciona diretamente para a <strong>Google Play Store</strong> ou se permite baixar o arquivo <strong>APK</strong> direto pelo navegador, e conclua a instalação.
+          </li>
+        </ol>
+
+        <h3 style="margin-top: 22px;" data-i18n="s22Title">2.2 Login e Escolha do Plano (MAX ou Ultra)</h3>
+        <ol class="olist">
+          <li data-i18n-html="s22Step1">Após instalar, abra o aplicativo Claude e faça login usando o <strong>e-mail original autorizado</strong>.</li>
+          <li data-i18n="s22Step2">Acesse a tela de assinatura/upgrade e selecione o plano desejado:</li>
+        </ol>
+
+        <div class="plan-grid">
+          <div class="plan-card">
+            <span class="apk-tag" data-i18n="planMaxTag">Plano MAX</span>
+            <div class="plan-price">US$ 100</div>
+            <p class="muted" data-i18n="planMaxDesc">Referência equivalente ao plano de valor nominal de 100 dólares.</p>
+          </div>
+          <div class="plan-card ultra">
+            <span class="apk-tag" style="background:#d1fae5;color:#065f46;" data-i18n="planUltraTag">Plano Ultra</span>
+            <div class="plan-price">US$ 200</div>
+            <p class="muted" data-i18n="planUltraDesc">Referência equivalente ao plano de valor nominal de 200 dólares.</p>
+          </div>
+        </div>
+
+        <div class="callout warn" data-i18n-html="pixCallout">
+          <strong>💳 Atenção na Tela de Pagamento — Compare PIX e Cartão de Crédito:</strong>
+          Antes de finalizar a compra, compare o valor total exibido em <strong>PIX</strong> e no
+          <strong>Cartão de Crédito</strong> (taxas e conversão podem variar). Escolha a opção mais vantajosa e conclua o pagamento. Assim que o pagamento for confirmado, esta etapa estará finalizada.
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ETAPA 3 ==================== -->
+    <section class="section-block" id="etapa-3">
+      <div class="section-header">
+        <span class="step-badge green">3</span>
+        <div>
+          <h2 data-i18n="s3Title">Etapa 3: Configurar Autenticação 2FA (2fa.run)</h2>
+          <p data-i18n="s3Sub">Ative o código dinâmico nas configurações de segurança do seu e-mail e valide usando 2fa.run ou o gerador abaixo.</p>
+        </div>
+      </div>
+
+      <div class="card card-green">
+        <div class="twofa-banner">
+          <div>
+            <h3 style="margin: 0 0 4px;" data-i18n="twofaBannerTitle">Acesso Rápido ao 2fa.run</h3>
+            <p class="muted" style="margin: 0;" data-i18n-html="twofaBannerDesc">
+              Você pode abrir o site oficial <strong>2fa.run</strong> em uma nova aba ou usar o gerador 2FA integrado logo abaixo.
+            </p>
+          </div>
+          <a class="btn btn-green" href="https://2fa.run" target="_blank" rel="noopener noreferrer" data-i18n="btnOpen2fa">
+            🔐 Abrir 2fa.run ↗
+          </a>
+        </div>
+
+        <h3 data-i18n="s3StepsTitle">Passo a Passo para Ativar o 2FA no E-mail</h3>
+        <ol class="olist" data-i18n-html="s3StepsList">
+          <li>Acesse o <strong>Gerenciamento da Conta de E-mail → Configurações de Segurança</strong>.</li>
+          <li>Encontre a opção de <strong>Autenticação em Dois Fatores (2FA) / App Autenticador</strong> para adicionar um código dinâmico.</li>
+          <li>Na tela em que aparecer o <strong>QR Code</strong>, toque no botão/link no <strong>canto inferior esquerdo</strong> para converter o QR Code em uma <strong>Chave Secreta (sequência de letras e números)</strong>.</li>
+          <li><strong>Copie essa chave secreta</strong> e guarde-a com segurança (você precisará dela na Etapa 4!).</li>
+          <li>Cole a chave no site <a href="https://2fa.run" target="_blank" rel="noopener noreferrer"><strong>2fa.run</strong></a> (ou diretamente no gerador abaixo) para obter o código de <strong>6 dígitos</strong>.</li>
+          <li>Volte às configurações do e-mail, digite o código de 6 dígitos e confirme a verificação.</li>
+        </ol>
+
+        <!-- Embedded Live TOTP Generator -->
+        <div style="margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--border);">
+          <h3 data-i18n="totpTitle">Gerador de Código 2FA Integrado (Compatível com 2fa.run)</h3>
+          <p class="muted" data-i18n-html="totpDesc">
+            Cole a chave secreta Base32 (ou link <code>otpauth://</code>) abaixo. O código de 6 dígitos é gerado localmente no seu aparelho a cada 30 segundos.
+          </p>
+
+          <label for="totpSecret" data-i18n="totpLabel">Chave Secreta 2FA (Secret Key)</label>
+          <input
+            type="text"
+            id="totpSecret"
+            spellcheck="false"
+            autocomplete="off"
+            autocapitalize="characters"
+            data-i18n-placeholder="totpPlaceholder"
+            placeholder="Ex.: JBSW Y3DP EHPK 3PXP"
+          >
+
+          <div class="totp-box">
+            <div>
+              <div style="font-size:12.5px; color:#94a3b8; font-weight:700; text-transform:uppercase; letter-spacing:0.06em;" data-i18n="totpCurrentLabel">
+                Código 2FA Atual
+              </div>
+              <div class="totp-code" id="totpCode">------</div>
+              <div class="totp-timer-wrap">
+                <span id="totpRemaining">Expira em 30s</span>
+                <div class="totp-bar"><div class="totp-bar-fill" id="totpBar"></div></div>
+              </div>
+            </div>
+            <div class="actions" style="margin-top: 0;">
+              <button class="btn btn-green" id="btnCopyTotp" type="button" disabled data-i18n="btnCopyCode">Copiar Código</button>
+              <button class="btn btn-ghost" id="btnClearTotp" type="button" data-i18n="btnClear">Limpar</button>
+            </div>
+          </div>
+          <div id="totpStatus" class="status-msg" role="status"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ETAPA 4 ==================== -->
+    <section class="section-block" id="etapa-4">
+      <div class="section-header">
+        <span class="step-badge">4</span>
+        <div>
+          <h2 data-i18n="s4Title">Etapa 4: Enviar Credenciais e Concluir a Autorização</h2>
+          <p data-i18n="s4Sub">Envie os dados da conta e aguarde o link automático para finalizar a autorização no navegador.</p>
+        </div>
+      </div>
+
+      <div class="card card-accent">
+        <h3 data-i18n="s4StepsTitle">Como Finalizar</h3>
+        <ol class="olist" data-i18n-html="s4StepsList">
+          <li>Tenha em mãos as <strong>3 informações</strong>: <strong>E-mail</strong>, <strong>Senha do E-mail</strong> e a <strong>Chave Secreta 2FA</strong> copiada na Etapa 3.</li>
+          <li>Envie/carregue essas 3 informações na página do sistema de entrega.</li>
+          <li>Aguarde a página atualizar automaticamente — ela exibirá um <strong>link de autorização</strong>.</li>
+          <li>Toque nesse link para abri-lo diretamente no navegador do celular (mantendo o v2rayNG conectado) e confirme a autorização.</li>
+        </ol>
+
+        <div style="margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--border);">
+          <h3 data-i18n="subHelperTitle">Organizador Rápido para Copiar e Enviar</h3>
+          <p class="muted" data-i18n-html="subHelperDesc">
+            Opcional: organize os 3 dados aqui e clique em <strong>Copiar Dados Formatados</strong> para colar rapidamente no sistema. Nenhum dado é enviado por esta página de tutorial.
+          </p>
+
+          <div class="form-grid">
+            <div>
+              <label for="subEmail" data-i18n="subEmailLabel">E-mail</label>
+              <input type="email" id="subEmail" autocomplete="off" data-i18n-placeholder="subEmailPh" placeholder="seuemail@exemplo.com">
+            </div>
+            <div>
+              <label for="subPass" data-i18n="subPassLabel">Senha do E-mail</label>
+              <input type="text" id="subPass" autocomplete="off" data-i18n-placeholder="subPassPh" placeholder="Digite a senha">
+            </div>
+            <div>
+              <label for="subKey" data-i18n="subKeyLabel">Chave Secreta 2FA</label>
+              <input type="text" id="subKey" autocomplete="off" data-i18n-placeholder="subKeyPh" placeholder="Ex.: JBSWY3DPEHPK3PXP">
+            </div>
+          </div>
+
+          <div class="actions">
+            <button class="btn btn-primary" id="btnCopySub" type="button" data-i18n="btnCopySub">📋 Copiar Dados Formatados</button>
+            <button class="btn" id="btnClearSub" type="button" data-i18n="btnClearSub">Limpar Campos</button>
+          </div>
+          <div id="subStatus" class="status-msg" role="status"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer data-i18n="footerText">
+    Guia Android em Português do Brasil · Conversor SOCKS5 e Gerador 2FA executados 100% localmente no navegador.
+  </footer>
+
+  <!-- Lightbox Modal para os 21 Prints -->
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Visualização ampliada do passo">
+    <div class="lightbox-bar">
+      <span id="lbCounter">Passo 1 de 21</span>
+      <button class="btn btn-ghost" id="lbClose" type="button" style="min-height:38px; padding:6px 14px;" data-i18n="lbClose">✕ Fechar</button>
+    </div>
+    <div class="lightbox-img-wrap">
+      <img id="lbImg" src="" alt="">
+    </div>
+    <p class="lightbox-caption" id="lbCaption"></p>
+    <div class="lightbox-controls">
+      <button class="btn btn-ghost" id="lbPrev" type="button" data-i18n="lbPrev">← Anterior</button>
+      <button class="btn btn-green" id="lbNext" type="button" data-i18n="lbNext">Próximo →</button>
+    </div>
+  </div>
+
+  <script src="assets/converter-libs.js"></script>
+  <script src="assets/i18n.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
