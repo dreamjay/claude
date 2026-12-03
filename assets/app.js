@@ -329,8 +329,6 @@ let renderLightbox = () => {};
 
 function initGallery() {
   const containers = {
-    A: byId("phaseA"),
-    B: byId("phaseB"),
     C: byId("phaseC"),
     D: byId("phaseD"),
   };
@@ -343,7 +341,8 @@ function initGallery() {
   renderLightbox = () => {
     const t = T();
     const s = t.steps[currentLightboxIdx];
-    lbImg.src = "assets/images/" + currentLang + "/" + s.n + ".webp";
+    const imgId = s.img || s.n;
+    lbImg.src = "assets/images/" + currentLang + "/" + imgId + ".webp";
     lbImg.alt = t.stepBadge(s.n) + ": " + s.title;
     lbCounter.textContent = t.lbCounter(s.n, t.steps.length, s.title);
     lbCaption.textContent = s.desc;
@@ -363,12 +362,15 @@ function initGallery() {
 
   renderGallery = () => {
     const t = T();
-    Object.values(containers).forEach(c => c.replaceChildren());
+    Object.values(containers).forEach(c => { if (c) c.replaceChildren(); });
     t.steps.forEach((step, idx) => {
+      const target = containers[step.phase];
+      if (!target) return;
+      const imgId = step.img || step.n;
       const card = el("div", "", "shot-card");
       const thumb = el("div", "", "shot-thumb");
       const img = document.createElement("img");
-      img.src = "assets/images/" + currentLang + "/" + step.n + ".webp";
+      img.src = "assets/images/" + currentLang + "/" + imgId + ".webp";
       img.alt = t.stepBadge(step.n) + ": " + step.title;
       img.loading = "lazy";
       img.decoding = "async";
@@ -383,7 +385,7 @@ function initGallery() {
       cap.append(strong, document.createTextNode(step.desc));
 
       card.append(thumb, cap);
-      containers[step.phase].append(card);
+      target.append(card);
     });
     if (!lb.hidden) renderLightbox();
   };
